@@ -109,13 +109,15 @@
   document.querySelectorAll(".faq details").forEach(function (d) {
     d.querySelector("summary").addEventListener("click", function () {
       // click happens before the toggle: a closed item is about to open
-      if (!d.open)
+      if (!d.open) {
         window.dataLayer.push({
           event: "faq_open",
           page_path: location.pathname,
           page_category: "compare_hub",
           faq_question: d.querySelector("summary").textContent.trim(),
         });
+        window.dataLayer.push({ faq_question: undefined }); // clear, so it does not leak into later events
+      }
     });
   });
 
@@ -135,6 +137,7 @@
             page_path: location.pathname,
             page_category: "compare_hub",
           });
+          window.dataLayer.push({ percent: undefined }); // clear
         }
       });
     },
